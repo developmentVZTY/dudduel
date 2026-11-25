@@ -1,0 +1,511 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Dudduel Co. design tokens
+   ------------------------------------------------------------------ */
+@theme {
+  --color-espresso: #211a16;
+  --color-ivory: #f5f1e9;
+  --color-champagne: #c8b99f;
+  --color-walnut: #594333;
+  --color-charcoal: #292724;
+  --color-gold: #a88a5b;
+  --color-white: #ffffff;
+  --color-oxblood: #8a2f1c;
+
+  --breakpoint-3xl: 112rem;
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-cut: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@theme inline {
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+:root {
+  /* Page margin. Used by .wrap and by anything that bleeds to one edge. */
+  --gutter: clamp(1.25rem, 4.4vw, 5rem);
+}
+
+@layer base {
+  html {
+    background: var(--color-ivory);
+    color: var(--color-charcoal);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 6.5rem;
+  }
+
+  html.is-locked {
+    overflow: hidden;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.8;
+    font-feature-settings: "ss01";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-walnut);
+    color: var(--color-ivory);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-gold);
+    outline-offset: 5px;
+  }
+
+  summary {
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Layout and type
+   ------------------------------------------------------------------ */
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 104rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .sec {
+    padding-block: clamp(5rem, 11.5vw, 11.5rem);
+  }
+
+  /* The hero line. Sized against both axes so two lines always fit the fold. */
+  .t-hero {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(3rem, 14.4vw, 6rem);
+    line-height: 0.86;
+    letter-spacing: -0.012em;
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 48rem) {
+    .t-hero {
+      font-size: clamp(5rem, min(12.4vw, 25svh), 14rem);
+    }
+  }
+
+  /* Page titles */
+  .t-title {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(2rem, 10.2vw, 9.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+
+  .t-h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.2rem, 4.9vw, 4.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.012em;
+  }
+
+  .t-h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.65rem, 2.5vw, 2.4rem);
+    line-height: 1.12;
+    letter-spacing: -0.005em;
+  }
+
+  .t-lead {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.3rem, 1.85vw, 1.75rem);
+    line-height: 1.42;
+  }
+
+  /* Italic serif voice: captions, asides, plate notes */
+  .t-note {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.125rem;
+    line-height: 1.45;
+  }
+
+  /* Wayfinding: navigation, buttons, form labels */
+  .t-label {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 0.6875rem;
+    line-height: 1.5;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .measure {
+    max-width: 34rem;
+  }
+
+  /* ---------------- Buttons ---------------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.375rem;
+    padding: 0 2.25rem;
+    border: 1px solid currentColor;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 0.6875rem;
+    line-height: 1.3;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-align: center;
+    transition:
+      background-color 0.6s var(--ease-luxe),
+      color 0.6s var(--ease-luxe),
+      border-color 0.6s var(--ease-luxe);
+  }
+
+  .btn:disabled {
+    cursor: progress;
+    opacity: 0.6;
+  }
+
+  .btn-ivory {
+    background: var(--color-ivory);
+    border-color: var(--color-ivory);
+    color: var(--color-espresso);
+  }
+
+  .btn-ivory:hover {
+    background: transparent;
+    color: var(--color-ivory);
+  }
+
+  .btn-espresso {
+    background: var(--color-espresso);
+    border-color: var(--color-espresso);
+    color: var(--color-ivory);
+  }
+
+  .btn-espresso:hover {
+    background: transparent;
+    color: var(--color-espresso);
+  }
+
+  .btn-line-light {
+    border-color: color-mix(in srgb, var(--color-ivory) 42%, transparent);
+    color: var(--color-ivory);
+  }
+
+  .btn-line-light:hover {
+    background: var(--color-ivory);
+    border-color: var(--color-ivory);
+    color: var(--color-espresso);
+  }
+
+  .btn-line-dark {
+    border-color: color-mix(in srgb, var(--color-espresso) 38%, transparent);
+    color: var(--color-espresso);
+  }
+
+  .btn-line-dark:hover {
+    background: var(--color-espresso);
+    border-color: var(--color-espresso);
+    color: var(--color-ivory);
+  }
+
+  /* Text link with a rule that is drawn again on hover */
+  .link-line {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 0.55rem;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 0.6875rem;
+    line-height: 1.5;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .link-line::before,
+  .link-line::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .link-line::before {
+    opacity: 0.28;
+  }
+
+  .link-line::after {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.7s var(--ease-luxe);
+  }
+
+  .link-line:hover::after,
+  a:hover > .link-line::after,
+  a:focus-visible > .link-line::after {
+    transform: scaleX(1);
+  }
+
+  /* Underline for running-text links */
+  .link-text {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    transition: text-decoration-color 0.4s;
+  }
+
+  .link-text:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* ---------------- Photography ---------------- */
+  .photo-img {
+    transition: transform 1.6s var(--ease-luxe);
+  }
+
+  .zoom:hover .photo-img,
+  .zoom:focus-visible .photo-img {
+    transform: scale(1.045);
+  }
+
+  /* ---------------- Headline lines ---------------- */
+  .line {
+    display: block;
+    overflow: hidden;
+    padding-block: 0.06em 0.16em;
+    margin-block: -0.06em -0.16em;
+  }
+
+  .line-inner {
+    display: block;
+    will-change: transform;
+  }
+
+  /* ---------------- Forms ---------------- */
+  .field {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-espresso) 28%, transparent);
+    border-radius: 0;
+    background: transparent;
+    padding: 0.7rem 0 0.8rem;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    line-height: 1.4;
+    color: var(--color-espresso);
+    appearance: none;
+    transition: border-color 0.4s;
+  }
+
+  .field::placeholder {
+    color: color-mix(in srgb, var(--color-espresso) 38%, transparent);
+  }
+
+  .field:hover {
+    border-bottom-color: color-mix(in srgb, var(--color-espresso) 55%, transparent);
+  }
+
+  .field:focus {
+    outline: none;
+    border-bottom-color: var(--color-espresso);
+    box-shadow: 0 1px 0 0 var(--color-espresso);
+  }
+
+  .field[aria-invalid="true"] {
+    border-bottom-color: var(--color-oxblood);
+  }
+
+  select.field {
+    padding-right: 2rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5 6 6.5l5-5' stroke='%23211A16' stroke-width='1.1'/%3E%3C/svg%3E");
+    background-position: right 0.25rem center;
+    background-repeat: no-repeat;
+  }
+
+  textarea.field {
+    resize: vertical;
+    min-height: 7.5rem;
+  }
+
+  /* Rail that scrolls sideways without a visible scrollbar */
+  .rail {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .rail::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Motion
+   The inline script in <head> sets html[data-anim] before first paint
+   (never for visitors who prefer reduced motion). These are the resting
+   states that GSAP then animates away from.
+   ------------------------------------------------------------------ */
+html[data-anim] [data-lines] .line-inner {
+  transform: translateY(108%);
+}
+
+html[data-anim] [data-unveil] {
+  clip-path: inset(100% 0% 0% 0%);
+}
+
+html[data-anim] [data-unveil] .photo-shift {
+  transform: scale(1.14);
+}
+
+html[data-anim] [data-fade] {
+  opacity: 0;
+}
+
+/* Home hero */
+@keyframes hero-open {
+  from {
+    clip-path: inset(0% 0% 0% 100%);
+  }
+  to {
+    clip-path: inset(0% 0% 0% 0%);
+  }
+}
+
+@keyframes hero-drift {
+  from {
+    transform: scale(1.09);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+html[data-anim] .hero-panel {
+  animation: hero-open 1.7s var(--ease-cut) 0.15s both;
+}
+
+html[data-anim] .hero-slide[data-active="true"] .photo-img {
+  animation: hero-drift 9s var(--ease-luxe) both;
+}
+
+.hero-slide {
+  opacity: 0;
+  transition: opacity 1.8s var(--ease-luxe);
+}
+
+.hero-slide[data-active="true"] {
+  opacity: 1;
+}
+
+/* FAQ disclosure */
+details .faq-mark {
+  transition: transform 0.5s var(--ease-luxe);
+}
+
+details[open] .faq-mark {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Header
+   ------------------------------------------------------------------ */
+.nav-link {
+  position: relative;
+  padding-block: 0.6rem;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0.15rem;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.6s var(--ease-luxe);
+}
+
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  background: var(--color-espresso);
+  color: var(--color-ivory);
+  padding: 0.75rem 1.25rem;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* ------------------------------------------------------------------
+   Tailor's tape (Bespoke Experience timeline)
+   A hairline with a short graduation every 12px and a long one every 60px.
+   ------------------------------------------------------------------ */
+.tape {
+  width: 13px;
+  pointer-events: none;
+  background:
+    linear-gradient(currentColor, currentColor) left top / 1px 100% no-repeat,
+    repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px 60px) left top / 13px 100% no-repeat,
+    repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px 12px) left top / 7px 100% no-repeat;
+}
