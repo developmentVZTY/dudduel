@@ -10,7 +10,7 @@ import { pageMeta } from "@/lib/meta";
 export const metadata = pageMeta({
   title: "The Bespoke Experience",
   description:
-    "How a Dudduel Co. garment is made: consultation, over thirty measurements, fabric selection, a hand-drafted pattern, fittings and final craftsmanship.",
+    "How a Dudduel Co. garment is made: consultation, fabric selection, over thirty measurements, a hand-drafted pattern, fittings and final craftsmanship.",
   path: "/bespoke-experience",
   image: images.ivoryDetail01,
 });

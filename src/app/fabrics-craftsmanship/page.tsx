@@ -22,7 +22,7 @@ const lengths: Array<{ image: ImageKey; alt: string; drop: string; position?: st
   },
   {
     image: "champagneDetail01",
-    alt: "Champagne silk brocade in close view, beneath strands of coral",
+    alt: "Champagne jacquard in close view, beneath strands of coral",
     drop: "h-[86%]",
     position: "40% 60%",
   },
@@ -64,9 +64,9 @@ const cloths = [
     text: "Light, dry and textured, with an ease that suits Chennai’s warmth. For relaxed tailoring and celebrations held in daylight.",
   },
   {
-    name: "Silk",
+    name: "Jacquards",
     use: "Sherwanis, bandhgalas, half-jackets",
-    text: "Lustre and depth of colour. Indian silks and brocades carry our sherwanis, bandhgalas and half-jackets.",
+    text: "Pattern woven into the cloth itself rather than printed on it. Jacquards and brocades carry our sherwanis, bandhgalas and half-jackets.",
   },
   {
     name: "Linings",
@@ -151,7 +151,7 @@ export default function FabricsPage() {
                 className="aspect-[4/5]"
                 unveil
               />
-              <p className="t-note mt-4 text-walnut">Silk brocade, cut for a sherwani</p>
+              <p className="t-note mt-4 text-walnut">Jacquard, cut for a sherwani</p>
             </div>
           </div>
 
@@ -159,7 +159,7 @@ export default function FabricsPage() {
             {cloths.map((cloth) => (
               <div
                 key={cloth.name}
-                className="grid gap-x-10 gap-y-3 border-t border-espresso/15 py-9 last:border-b sm:grid-cols-[13rem_1fr] lg:py-12"
+                className="grid gap-x-10 gap-y-3 border-t border-espresso/15 py-9 last:border-b sm:grid-cols-[13rem_1fr] lg:grid-cols-[16rem_1fr] lg:py-12 xl:grid-cols-[19rem_1fr]"
               >
                 <dt>
                   <span className="t-h2 block">{cloth.name}</span>

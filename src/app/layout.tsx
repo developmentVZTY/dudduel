@@ -63,6 +63,7 @@ const structuredData = {
   description: site.description,
   url: site.url,
   image: `${site.url}/og.jpg`,
+  logo: `${site.url}/brand/Logo.png`,
   telephone: site.phone,
   email: site.email,
   address: {

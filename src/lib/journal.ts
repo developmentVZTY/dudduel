@@ -24,7 +24,7 @@ export const journal: JournalEntry[] = [
   { image: "champagne01", category: "wedding", caption: "Champagne brocade sherwani, crystal overhead", alt: "A groom in a champagne brocade sherwani and draped stole beneath a chandelier" },
   { image: "blazerRouge01", category: "gentleman", caption: "Red blazer, vintage convertible", alt: "A man in a red double-breasted blazer leaning on a vintage convertible" },
   { image: "navyPortrait", category: "indian", caption: "Navy bandhgala, embroidered collar", alt: "A man in a navy bandhgala with a silver-embroidered collar, looking to one side", position: "50% 25%" },
-  { image: "champagneDetail01", category: "craft", caption: "Silk brocade and coral", alt: "Champagne silk brocade in close view beneath strands of coral" },
+  { image: "champagneDetail01", category: "craft", caption: "Jacquard and coral", alt: "Champagne jacquard in close view beneath strands of coral" },
   { image: "groomsWalk02", category: "wedding", caption: "The groom's party, arriving", alt: "Four men in navy, ivory and white wedding ensembles walking down mansion steps" },
   { image: "suitsStreet01", category: "formal", caption: "Seven suits, one street", alt: "Seven men in cream, sage, navy and grey suits crossing a street", position: "50% 65%" },
   { image: "emerald02", category: "indian", caption: "Emerald Indo-western, in stride", alt: "A man in an emerald printed long jacket walking past a carved stone doorway" },

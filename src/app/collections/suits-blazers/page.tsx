@@ -49,20 +49,20 @@ const cuts: Cut[] = [
     position: "62% 66%",
   },
   {
-    id: "formal-blazers",
-    title: "Formal blazers and tuxedos",
-    text: "Elegant black-tie attire for galas and weddings, and dark jackets for the evenings just short of them.",
+    id: "tuxedos",
+    title: "Tuxedos",
+    text: "Elegant black-tie attire for galas and weddings. The most formal jacket a man can own.",
     image: "suitNoir03",
     alt: "A man in an all-black suit and sunglasses standing in a dark studio",
     position: "50% 30%",
   },
   {
-    id: "casual-luxury-blazers",
-    title: "Casual luxury blazers",
-    text: "Versatile and stylish for semi-formal occasions. Colour and texture, worn with an open collar.",
-    image: "blazerRouge01",
-    alt: "A man in a red double-breasted blazer leaning against a vintage convertible",
-    position: "50% 35%",
+    id: "formal-blazers",
+    title: "Formal blazers",
+    text: "A dark, structured jacket for the evenings that sit just short of black tie.",
+    image: "suitNoir04",
+    alt: "A man in a black jacket and aviator sunglasses adjusting his cuff, in black and white",
+    position: "40% 30%",
   },
 ];
 
@@ -229,9 +229,9 @@ export default function SuitsBlazersPage() {
       </section>
 
       <ConsultationBand
-        image="suitNoir04"
-        alt="A man in a black suit and aviator sunglasses adjusting his cuff, in black and white"
-        position="40% 30%"
+        image="stage01"
+        alt="A performer on stage in a navy double-breasted suit, singing beneath a lighting rig"
+        position="50% 62%"
         tone="espresso"
         lines={["Begin with", "a conversation."]}
         reverse

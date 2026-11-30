@@ -77,8 +77,8 @@ const signature: Array<{
 const swatches: Array<{ image: ImageKey; alt: string; caption: string; position?: string }> = [
   {
     image: "champagneDetail01",
-    alt: "Champagne silk brocade in close view, beneath strands of coral",
-    caption: "Silk brocade, champagne",
+    alt: "Champagne jacquard in close view, beneath strands of coral",
+    caption: "Jacquard, champagne",
     position: "40% 70%",
   },
   {

@@ -51,21 +51,21 @@ export const bespokeSteps: BespokeStep[] = [
   },
   {
     number: "02",
+    title: "Fabric selection",
+    summary: "Choosing cloth, colour, texture and finish.",
+    detail:
+      "Choose from over a thousand premium cloths. Then the colours, textures, linings and buttons that will finish them. We guide; you decide.",
+    image: "champagneDetail01",
+    alt: "Close view of champagne jacquard beneath a coral necklace",
+  },
+  {
+    number: "03",
     title: "Measurement",
     summary: "Precision measurements by experienced master tailors.",
     detail:
       "More than thirty precise measurements are taken by our master tailors. Posture, shoulder line and the way you stand are recorded alongside the numbers.",
     image: "nehruDetail02",
     alt: "Folded arms in a brocade half-jacket, showing the fit through the chest and sleeve",
-  },
-  {
-    number: "03",
-    title: "Fabric selection",
-    summary: "Choosing cloth, colour, texture and finish.",
-    detail:
-      "Choose from over a thousand premium cloths. Then the colours, textures, linings and buttons that will finish them. We guide; you decide.",
-    image: "champagneDetail01",
-    alt: "Close view of champagne silk brocade beneath a coral necklace",
   },
   {
     number: "04",
@@ -200,7 +200,7 @@ export const collections: Collection[] = [
     image: "blazerRouge01",
     alt: "A man in a red double-breasted blazer and black trousers leaning on a vintage convertible",
     position: "50% 35%",
-    href: "/collections/suits-blazers#casual-luxury-blazers",
+    href: "/collections/suits-blazers#formal-blazers",
     cta: "Explore blazers",
   },
   {
@@ -244,7 +244,7 @@ export const collections: Collection[] = [
     image: "suitNoir03",
     alt: "A man in an all-black suit and sunglasses, photographed in black and white",
     position: "50% 30%",
-    href: "/collections/suits-blazers#formal-blazers",
+    href: "/collections/suits-blazers#tuxedos",
     cta: "Explore formal wear",
   },
   {

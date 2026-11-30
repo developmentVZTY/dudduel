@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ConsultationBand } from "@/components/ui/ConsultationBand";
 import { Lines } from "@/components/ui/Lines";
 import { Photo } from "@/components/ui/Photo";
+import { brand } from "@/lib/brand.generated";
 import { bespokeIncludes, craftPillars } from "@/lib/content";
 import { images } from "@/lib/images.generated";
 import { pageMeta } from "@/lib/meta";
@@ -121,10 +122,10 @@ export default function TheHousePage() {
       {/* -------------------------------------------------- Founder's note */}
       <section className="sec relative isolate overflow-hidden bg-walnut text-ivory">
         <Image
-          src="/brand/monogram-ivory.png"
+          src={brand.markIvory.src}
           alt=""
-          width={266}
-          height={480}
+          width={brand.markIvory.width}
+          height={brand.markIvory.height}
           className="absolute -right-10 top-1/2 -z-10 hidden h-[130%] w-auto -translate-y-1/2 opacity-[0.06] lg:block"
         />
         <div className="wrap grid gap-y-8 lg:grid-cols-12 lg:gap-x-10">

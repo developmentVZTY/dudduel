@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/cn";
 import { darkHeroRoutes, mainNav, site, whatsappLink } from "@/lib/site";
-import { Wordmark } from "@/components/ui/Wordmark";
+import { Logo } from "@/components/ui/Logo";
 import { scrollLock } from "./SmoothScroll";
 
 const CUT = [0.76, 0, 0.24, 1] as const;
@@ -63,7 +63,7 @@ export function Header() {
       >
         <div className="wrap flex h-[4.5rem] items-center justify-between gap-6 lg:h-[5.25rem]">
           <Link href="/" aria-label="Dudduel Co., home" className="shrink-0">
-            <Wordmark className="text-[1.2rem] sm:text-[1.35rem] lg:text-[1.5rem]" />
+            <Logo light={ivoryText} />
           </Link>
 
           <nav aria-label="Primary" className="hidden xl:block">

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { collectionNav, mainNav, mapsLink, site, whatsappLink } from "@/lib/site";
-import { Wordmark } from "@/components/ui/Wordmark";
+import { brand } from "@/lib/brand.generated";
 import { NewsletterForm } from "./NewsletterForm";
 
 export function Footer() {
@@ -11,16 +11,13 @@ export function Footer() {
         {/* Brand and newsletter */}
         <div className="grid gap-14 border-b border-ivory/12 py-16 lg:grid-cols-12 lg:gap-10 lg:py-24">
           <div className="lg:col-span-5">
-            <div className="flex items-center gap-5">
-              <Image
-                src="/brand/monogram-gold.png"
-                alt=""
-                width={266}
-                height={480}
-                className="h-14 w-auto"
-              />
-              <Wordmark className="text-[1.6rem]" />
-            </div>
+            <Image
+              src={brand.logoLight.src}
+              alt="Dudduel Co. Bespoke Tailoring"
+              width={brand.logoLight.width}
+              height={brand.logoLight.height}
+              className="h-36 w-auto lg:h-40"
+            />
             <p className="t-lead mt-8 max-w-[26ch] text-ivory/85">
               Crafting distinction for the modern gentleman. Where timeless elegance meets
               contemporary power.
