@@ -7,7 +7,21 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.dudduel.co",
   tagline: "Crafted for Power. Worn with Purpose.",
   description:
-    "Dudduel Co. is a bespoke tailoring house for men in T. Nagar, Chennai: bespoke suits, wedding suits, sherwanis, bandhgalas and custom tailoring.",
+    "Dudduel Co. is a bespoke tailoring house in T. Nagar, Chennai: bespoke suits, wedding suits, sherwanis, bandhgalas and custom tailoring.",
+  founder: "Sruthi Selvaraj",
+  /** Search phrases the site as a whole should answer to. Pages add their own. */
+  keywords: [
+    "Dudduel Co.",
+    "bespoke tailoring Chennai",
+    "bespoke suits Chennai",
+    "custom suits T. Nagar",
+    "wedding suits Chennai",
+    "sherwani Chennai",
+    "bandhgala",
+    "tuxedo tailoring",
+    "Indo-western wear",
+    "made to measure Chennai",
+  ],
 
   phone: "+91 81900 03336",
   phoneHref: "tel:+918190003336",
@@ -26,9 +40,9 @@ export const site = {
 
   hours: {
     days: "Monday to Sunday",
-    time: "10:00 AM to 9:30 PM",
-    opens: "10:00",
-    closes: "21:30",
+    time: "11:00 AM to 9:00 PM",
+    opens: "11:00",
+    closes: "21:00",
   },
 
   instagram: "https://www.instagram.com/dudduel.co/",

@@ -1,19 +1,31 @@
 import Link from "next/link";
 import { ConsultationBand } from "@/components/ui/ConsultationBand";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { Lines } from "@/components/ui/Lines";
 import { Photo } from "@/components/ui/Photo";
 import { cn } from "@/lib/cn";
 import { collections, type Collection } from "@/lib/content";
-import { images } from "@/lib/images.generated";
 import { pageMeta } from "@/lib/meta";
+import { pageSchema } from "@/lib/schema";
 
-export const metadata = pageMeta({
-  title: "Collections",
+const page = {
+  title: "Collections: Suits, Blazers and Wedding Wear",
+  name: "Collections",
   description:
     "Classic and bespoke suits, blazers, wedding wear, sherwanis, bandhgalas, formal wear, shirts, trousers and essentials by Dudduel Co., crafted in Chennai.",
   path: "/collections",
-  image: images.suitsStreet01,
-});
+  preview: "collections",
+  keywords: [
+    "suit collections Chennai",
+    "classic suits",
+    "blazers",
+    "formal wear",
+    "shirts and trousers",
+    "wedding collection",
+  ],
+};
+
+export const metadata = pageMeta(page);
 
 const byId = Object.fromEntries(collections.map((c) => [c.id, c])) as Record<string, Collection>;
 
@@ -58,11 +70,43 @@ function Plate({
   );
 }
 
+/** Two collections side by side: same frame, same height, text set out the same way. */
+function Pair({ items }: { items: Collection[] }) {
+  return (
+    <div className="wrap grid gap-x-8 gap-y-20 lg:grid-cols-2 xl:gap-x-10">
+      {items.map((item) => (
+        <section key={item.id} id={item.id}>
+          <Plate item={item} frame="aspect-[4/5]" sizes="(min-width: 1024px) 46vw, 100vw" />
+          <p className="t-note mt-8 text-walnut">{item.line}</p>
+          <h2 className="t-h2 mt-3">{item.title}</h2>
+          <div className="mt-5 flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+            <p className="max-w-sm text-charcoal/80">{item.text}</p>
+            <Link
+              href={item.href}
+              className="link-line"
+              aria-label={`Explore Collection: ${item.title}`}
+            >
+              Explore Collection
+            </Link>
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}
+
 export default function CollectionsPage() {
   const c = byId;
 
   return (
     <>
+      <JsonLd
+        data={pageSchema({
+          ...page,
+          type: "CollectionPage",
+          items: collections.map((item) => ({ name: item.title, description: item.text, path: item.href })),
+        })}
+      />
       {/* ---------------------------------------------------------- Hero */}
       <section className="pb-[clamp(3.5rem,7vw,7rem)] pt-32 lg:pt-44">
         <div className="wrap">
@@ -142,15 +186,8 @@ export default function CollectionsPage() {
       </section>
 
       {/* ---------------------------- 5 and 6. Sherwanis and Bandhgalas (pair) */}
-      <div className="wrap mt-[clamp(5rem,11vw,11rem)] grid gap-y-20 lg:grid-cols-12 lg:gap-x-10">
-        <section id={c.sherwanis.id} className="lg:col-span-5">
-          <Plate item={c.sherwanis} frame="aspect-[3/4]" sizes="(min-width: 1024px) 38vw, 100vw" />
-          <Words item={c.sherwanis} className="mt-8" />
-        </section>
-        <section id={c.bandhgalas.id} className="lg:col-span-5 lg:col-start-8 lg:mt-48">
-          <Plate item={c.bandhgalas} frame="aspect-[3/4]" sizes="(min-width: 1024px) 38vw, 100vw" />
-          <Words item={c.bandhgalas} className="mt-8" />
-        </section>
+      <div className="mt-[clamp(5rem,11vw,11rem)]">
+        <Pair items={[c.sherwanis, c.bandhgalas]} />
       </div>
 
       {/* --------------------------------------- 7. Formal Wear (tall right) */}
@@ -168,25 +205,8 @@ export default function CollectionsPage() {
       </section>
 
       {/* ------------------- 8 and 9. Shirts and Trousers, Premium Essentials */}
-      <div className="sec bg-champagne/40 mt-[clamp(5rem,11vw,11rem)]">
-        <div className="wrap grid gap-y-20 lg:grid-cols-12 lg:items-start lg:gap-x-10">
-          <section id={c["shirts-trousers"].id} className="lg:col-span-7">
-            <Plate
-              item={c["shirts-trousers"]}
-              frame="aspect-[4/3]"
-              sizes="(min-width: 1024px) 54vw, 100vw"
-            />
-            <Words item={c["shirts-trousers"]} className="mt-8" />
-          </section>
-          <section id={c["premium-essentials"].id} className="lg:col-span-4 lg:col-start-9 lg:mt-32">
-            <Plate
-              item={c["premium-essentials"]}
-              frame="aspect-square"
-              sizes="(min-width: 1024px) 30vw, 100vw"
-            />
-            <Words item={c["premium-essentials"]} className="mt-8" />
-          </section>
-        </div>
+      <div className="sec mt-[clamp(5rem,11vw,11rem)] bg-champagne/40">
+        <Pair items={[c["shirts-trousers"], c["premium-essentials"]]} />
       </div>
 
       <ConsultationBand

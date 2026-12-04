@@ -1,21 +1,47 @@
 import Link from "next/link";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { Lines } from "@/components/ui/Lines";
 import { Photo } from "@/components/ui/Photo";
-import { images } from "@/lib/images.generated";
 import { pageMeta } from "@/lib/meta";
+import { pageSchema } from "@/lib/schema";
 import { whatsappLink } from "@/lib/site";
 
-export const metadata = pageMeta({
-  title: "Wedding & Indian Couture",
+const page = {
+  title: "Wedding Sherwanis & Indian Couture in Chennai",
+  name: "Wedding & Indian Couture",
   description:
-    "Wedding suits, sherwanis, bandhgalas, Indo-western ensembles and reception wear by Dudduel Co., Chennai. Custom wedding styling for the groom and his party.",
+    "Wedding suits, sherwanis, bandhgalas, Indo-western ensembles and reception wear by Dudduel Co., Chennai. Custom wedding styling for the whole wedding party.",
   path: "/collections/wedding-indian-couture",
-  image: images.champagne01,
-});
+  preview: "wedding-indian-couture",
+  keywords: [
+    "wedding sherwani Chennai",
+    "bandhgala suit",
+    "Indo-western wedding wear",
+    "half-jacket",
+    "reception suit",
+    "wedding styling Chennai",
+  ],
+};
+
+export const metadata = pageMeta(page);
 
 export default function WeddingPage() {
   return (
     <>
+      <JsonLd
+        data={pageSchema({
+          ...page,
+          type: "CollectionPage",
+          parents: [{ name: "Collections", path: "/collections" }],
+          items: [
+            { name: "Sherwanis", path: `${page.path}#sherwanis` },
+            { name: "Bandhgalas", path: `${page.path}#bandhgalas` },
+            { name: "Indo-western", path: `${page.path}#indo-western` },
+            { name: "Half-jackets", path: `${page.path}#half-jackets` },
+            { name: "Wedding suits and reception wear", path: `${page.path}#wedding-suits` },
+          ],
+        })}
+      />
       {/* ---------------------------------------------------------- Hero */}
       <section className="relative isolate flex h-svh min-h-[40rem] items-end overflow-hidden bg-espresso text-ivory">
         <div className="absolute inset-0 -z-10 grid gap-px lg:grid-cols-3">
@@ -146,7 +172,7 @@ export default function WeddingPage() {
             </p>
             <p className="mt-6 max-w-md text-ivory/75">
               Closed at the throat and cut close through the chest, the bandhgala is the most
-              disciplined garment in Indian menswear. Ours carry their detail quietly: an
+              disciplined garment in Indian tailoring. Ours carry their detail quietly: an
               embroidered collar, a worked button, a drape that moves when you do.
             </p>
             <div className="mt-12 grid grid-cols-2 gap-4 lg:gap-6">
@@ -266,7 +292,7 @@ export default function WeddingPage() {
             <p className="t-lead mt-5 italic text-walnut">For the vows, and for the party after.</p>
             <p className="mt-6 max-w-md text-charcoal/80">
               An ivory suit for a daytime ceremony. A tuxedo for the reception. A three-piece for
-              the brother who gives the toast. Wedding tailoring is cut with the same bespoke
+              whoever gives the toast. Wedding tailoring is cut with the same bespoke
               process as our business suits, with more room for joy.
             </p>
             <Link href="/collections/suits-blazers" className="link-line mt-8">
@@ -284,8 +310,8 @@ export default function WeddingPage() {
         </div>
       </section>
 
-      {/* -------------------------------------------------- Groom styling */}
-      <section id="groom-styling" className="bg-walnut text-ivory">
+      {/* ----------------------------------------------- The complete look */}
+      <section id="complete-look" className="bg-walnut text-ivory">
         <div className="grid grid-cols-3 gap-px">
           <Photo
             name="groomsClose03"
@@ -310,14 +336,14 @@ export default function WeddingPage() {
           />
         </div>
         <div className="wrap grid gap-y-8 py-[clamp(4rem,8vw,8rem)] lg:grid-cols-12 lg:gap-x-10">
-          <Lines as="h2" className="t-h2 lg:col-span-6" lines={["Groom styling"]} />
+          <Lines as="h2" className="t-h2 lg:col-span-6" lines={["The complete look"]} />
           <div className="lg:col-span-5 lg:col-start-8">
             <p className="t-lead text-ivory/85">
-              A groom is dressed, not just fitted. We compose the whole look with you.
+              You are dressed, not just fitted. We compose the whole look with you.
             </p>
             <p className="mt-6 text-ivory/70">
               The colour of the safa against the sherwani. The fall of the stole. The jewellery it
-              will be worn with, and how it reads beside the bride. These are settled at the
+              will be worn with, and how it reads beside your partner. These are settled at the
               consultation, so nothing is left to the morning of the wedding.
             </p>
           </div>
@@ -344,7 +370,7 @@ export default function WeddingPage() {
         <div className="wrap">
           <Lines as="h2" className="t-h2" lines={["Dress the whole party", "as one composition."]} />
           <p className="t-lead mt-6 max-w-[40ch] text-ivory/85">
-            Custom wedding styling for the groom, his family and his groomsmen: one palette,
+            Custom wedding styling for you, your family and your wedding party: one palette,
             individual fits. Begin as early as you can.
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-x-9 gap-y-6">

@@ -6,10 +6,10 @@ import type { ImageKey } from "@/lib/images.generated";
 
 const slides: Array<{ name: ImageKey; alt: string; caption: string; position: string }> = [
   {
-    name: "suitNoir01",
-    alt: "A man in a black two-piece suit and open-collared white shirt knotting his tie, photographed in black and white",
-    caption: "The black two-piece suit",
-    position: "50% 16%",
+    name: "suitCheck01",
+    alt: "A man in a rose-brown checked suit and tinted sunglasses standing beside a dark horse on a beach",
+    caption: "The checked suit",
+    position: "50% 20%",
   },
   {
     name: "nehru02",
@@ -71,7 +71,8 @@ export function HeroSlides() {
         <div aria-hidden className="absolute inset-0 bg-linear-to-t from-espresso via-espresso/55 to-espresso/25 lg:hidden" />
         <div aria-hidden className="absolute -inset-y-px -left-0.5 hidden w-[42%] bg-linear-to-r from-espresso from-4% to-transparent lg:block" />
         <div aria-hidden className="absolute inset-x-0 bottom-0 hidden h-3/5 bg-linear-to-t from-espresso/90 via-espresso/35 to-transparent lg:block" />
-        <div aria-hidden className="absolute inset-x-0 top-0 hidden h-40 bg-linear-to-b from-espresso/55 to-transparent lg:block" />
+        {/* Keeps the header readable over bright photographs. */}
+        <div aria-hidden className="absolute inset-x-0 top-0 h-44 bg-linear-to-b from-espresso/85 via-espresso/45 to-transparent lg:h-56" />
       </div>
 
       <div className="absolute bottom-9 right-(--gutter) z-20 hidden text-right lg:bottom-12 lg:block">

@@ -10,13 +10,14 @@
  *   wordmark.png         "DUDDUEL Co." in the logo's plum, for light backgrounds
  *   wordmark-light.png   the same in ivory, for dark backgrounds
  *   logo-light.png       the full lockup with ivory lettering, for dark backgrounds
- * and also the browser icons (src/app/icon.png, apple-icon.png), the link
- * preview image (public/og.jpg) and src/lib/brand.generated.ts.
+ * and also the browser icons (src/app/favicon.ico, icon.png, apple-icon.png and
+ * public/icons for the web manifest), the link preview images (public/og.jpg
+ * and one per page in public/og) and src/lib/brand.generated.ts.
  *
  * To change the logo: replace Logo.png, keeping a transparent background, and
  * run the script again.
  */
-import { writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
@@ -128,17 +129,45 @@ const lockupFile = await write(
   640,
 );
 
-/* Browser icons: the crest on espresso. */
-for (const [size, file] of [
-  [512, "src/app/icon.png"],
-  [180, "src/app/apple-icon.png"],
-]) {
-  const mark = await sharp(markFile).resize({ height: Math.round(size * 0.68) }).toBuffer();
-  await sharp({ create: { width: size, height: size, channels: 4, background: ESPRESSO } })
+/* Browser icons: the crest on espresso. Search engines want a multiple of 48 px. */
+async function icon(size) {
+  const mark = await sharp(markFile)
+    .resize({ height: Math.round(size * (size < 64 ? 0.82 : 0.68)) })
+    .toBuffer();
+  return sharp({ create: { width: size, height: size, channels: 4, background: ESPRESSO } })
     .composite([{ input: mark, gravity: "centre" }])
     .png()
-    .toFile(path.join(root, file));
+    .toBuffer();
 }
+
+await mkdir(path.join(root, "public/icons"), { recursive: true });
+for (const [size, file] of [
+  [192, "src/app/icon.png"],
+  [180, "src/app/apple-icon.png"],
+  [192, "public/icons/icon-192.png"],
+  [512, "public/icons/icon-512.png"],
+]) {
+  await writeFile(path.join(root, file), await icon(size));
+}
+
+/* favicon.ico: 16, 32 and 48 px images in one .ico file. */
+const icoSizes = [16, 32, 48];
+const icoImages = await Promise.all(icoSizes.map(icon));
+const icoHeader = Buffer.alloc(6 + 16 * icoImages.length);
+icoHeader.writeUInt16LE(1, 2);
+icoHeader.writeUInt16LE(icoImages.length, 4);
+let icoOffset = icoHeader.length;
+icoImages.forEach((image, index) => {
+  const entry = 6 + index * 16;
+  icoHeader.writeUInt8(icoSizes[index], entry);
+  icoHeader.writeUInt8(icoSizes[index], entry + 1);
+  icoHeader.writeUInt16LE(1, entry + 4);
+  icoHeader.writeUInt16LE(32, entry + 6);
+  icoHeader.writeUInt32LE(image.length, entry + 8);
+  icoHeader.writeUInt32LE(icoOffset, entry + 12);
+  icoOffset += image.length;
+});
+await writeFile(path.join(root, "src/app/favicon.ico"), Buffer.concat([icoHeader, ...icoImages]));
 
 /* Link preview: a photograph, shaded, with the logo. */
 const OG_W = 1200;
@@ -155,6 +184,55 @@ await sharp(photo)
   .jpeg({ quality: 86, mozjpeg: true })
   .toFile(path.join(root, "public/og.jpg"));
 
+/*
+ * Link previews for individual pages: the logo on espresso at the left, a
+ * photograph at the right. Each entry is [page, photograph, crop x, crop y],
+ * the crop being where the frame sits on the photograph (0 = left/top, 1 = right/bottom).
+ */
+const OG_PAGES = [
+  ["the-house", "emerald-colonnade", 0.5, 0.62],
+  ["collections", "suits-on-the-steps", 0.5, 1],
+  ["suits-blazers", "three-suits-studio", 0.2, 0.5],
+  ["wedding-indian-couture", "champagne-sherwani-chandelier", 0.5, 0.12],
+  ["bespoke-experience", "ivory-bandhgala-buttoning", 0.5, 0.3],
+  ["fabrics-craftsmanship", "champagne-brocade-coral", 0.5, 0.5],
+  ["journal", "red-blazer-standing", 0.5, 0.18],
+];
+const PANEL = 500;
+const PHOTO_W = OG_W - PANEL;
+
+async function cover(file, width, height, fx, fy) {
+  const meta = await sharp(file).metadata();
+  const scale = Math.max(width / meta.width, height / meta.height);
+  const w = Math.ceil(meta.width * scale);
+  const h = Math.ceil(meta.height * scale);
+  return sharp(file)
+    .resize(w, h)
+    .extract({ left: Math.round((w - width) * fx), top: Math.round((h - height) * fy), width, height })
+    .toBuffer();
+}
+
+await mkdir(path.join(root, "public/og"), { recursive: true });
+const panelLogo = await sharp(lockupFile).resize({ height: 300 }).toBuffer({ resolveWithObject: true });
+const blend = Buffer.from(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${PHOTO_W}" height="${OG_H}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${ESPRESSO}"/><stop offset=".3" stop-color="${ESPRESSO}" stop-opacity="0"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>`,
+);
+for (const [page, picture, fx, fy] of OG_PAGES) {
+  const photograph = await cover(path.join(root, `public/images/${picture}.jpg`), PHOTO_W, OG_H, fx, fy);
+  await sharp({ create: { width: OG_W, height: OG_H, channels: 3, background: ESPRESSO } })
+    .composite([
+      { input: photograph, left: PANEL, top: 0 },
+      { input: blend, left: PANEL, top: 0 },
+      {
+        input: panelLogo.data,
+        left: Math.round((PANEL - panelLogo.info.width) / 2) + 20,
+        top: Math.round((OG_H - panelLogo.info.height) / 2),
+      },
+    ])
+    .jpeg({ quality: 84, mozjpeg: true })
+    .toFile(path.join(root, `public/og/${page}.jpg`));
+}
+
 const camel = (name) => name.replace(/-(\w)/g, (_, letter) => letter.toUpperCase());
 await writeFile(
   path.join(root, "src/lib/brand.generated.ts"),
@@ -162,4 +240,4 @@ await writeFile(
     .map(([name, value]) => `  ${camel(name)}: ${JSON.stringify(value)},`)
     .join("\n")}\n} as const;\n`,
 );
-console.log("icons, og.jpg and src/lib/brand.generated.ts written");
+console.log(`icons, favicon.ico, og.jpg, ${OG_PAGES.length} page previews and src/lib/brand.generated.ts written`);

@@ -2,22 +2,39 @@ import type { Metadata } from "next";
 import { site } from "./site";
 
 type PageMeta = {
+  /** Full title for the browser tab and search results. */
   title: string;
+  /** Short name used in breadcrumbs. Defaults to the title. */
+  name?: string;
   description: string;
   path: string;
-  /** Path of the image used in link previews. Defaults to the house image. */
-  image?: { src: string; width: number; height: number };
+  /**
+   * Name of this page's link preview in public/og (written by `npm run brand`).
+   * Pages without one use the house preview, public/og.jpg.
+   */
+  preview?: string;
+  /** Search phrases specific to this page, added to the site-wide ones. */
+  keywords?: string[];
 };
 
-/** Title, description, canonical link and social preview for one page. */
-export function pageMeta({ title, description, path, image }: PageMeta): Metadata {
-  const preview = image
-    ? { url: image.src, width: image.width, height: image.height, alt: title }
-    : { url: "/og.jpg", width: 1200, height: 630, alt: `${site.name} bespoke tailoring, Chennai` };
+/** Link preview image for a page: 1200 x 630, the size every network accepts. */
+export function previewImage(preview?: string) {
+  return preview ? `/og/${preview}.jpg` : "/og.jpg";
+}
+
+/** Title, description, canonical link, keywords and social preview for one page. */
+export function pageMeta({ title, description, path, preview, keywords }: PageMeta): Metadata {
+  const image = {
+    url: previewImage(preview),
+    width: 1200,
+    height: 630,
+    alt: `${title} | ${site.name}`,
+  };
 
   return {
     title,
     description,
+    keywords: [...(keywords ?? []), ...site.keywords],
     alternates: { canonical: path },
     openGraph: {
       type: "website",
@@ -26,13 +43,13 @@ export function pageMeta({ title, description, path, image }: PageMeta): Metadat
       title: `${title} | ${site.name}`,
       description,
       url: path,
-      images: [preview],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title: `${title} | ${site.name}`,
       description,
-      images: [preview.url],
+      images: [image],
     },
   };
 }

@@ -1,19 +1,30 @@
 import Link from "next/link";
 import { Timeline } from "@/components/bespoke/Timeline";
 import { ConsultationBand } from "@/components/ui/ConsultationBand";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { Lines } from "@/components/ui/Lines";
 import { Photo } from "@/components/ui/Photo";
 import { bespokeIncludes, bespokeSteps, faqs } from "@/lib/content";
-import { images } from "@/lib/images.generated";
 import { pageMeta } from "@/lib/meta";
+import { pageSchema } from "@/lib/schema";
 
-export const metadata = pageMeta({
-  title: "The Bespoke Experience",
+const page = {
+  title: "The Bespoke Experience, Step by Step",
+  name: "The Bespoke Experience",
   description:
     "How a Dudduel Co. garment is made: consultation, fabric selection, over thirty measurements, a hand-drafted pattern, fittings and final craftsmanship.",
   path: "/bespoke-experience",
-  image: images.ivoryDetail01,
-});
+  preview: "bespoke-experience",
+  keywords: [
+    "bespoke suit process",
+    "suit measurements",
+    "suit fittings",
+    "hand-drafted pattern",
+    "home tailoring appointment Chennai",
+  ],
+};
+
+export const metadata = pageMeta(page);
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -28,6 +39,7 @@ const faqSchema = {
 export default function BespokeExperiencePage() {
   return (
     <>
+      <JsonLd data={pageSchema({ ...page, type: "WebPage" })} />
       {/* ---------------------------------------------------------- Hero */}
       <section className="relative overflow-hidden bg-espresso text-ivory">
         <div className="wrap flex min-h-[72svh] flex-col items-center justify-end pb-14 pt-36 text-center lg:pb-20 lg:pt-44">
@@ -147,10 +159,7 @@ export default function BespokeExperiencePage() {
             ))}
           </div>
         </div>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
+        <JsonLd data={faqSchema} />
       </section>
 
       <ConsultationBand

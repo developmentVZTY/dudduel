@@ -1,20 +1,32 @@
 import { Suspense } from "react";
 import { ConsultationForm } from "@/components/contact/ConsultationForm";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { Lines } from "@/components/ui/Lines";
 import { Photo } from "@/components/ui/Photo";
 import { pageMeta } from "@/lib/meta";
+import { pageSchema } from "@/lib/schema";
 import { mapsEmbed, mapsLink, site, whatsappLink } from "@/lib/site";
 
-export const metadata = pageMeta({
-  title: "Contact and Appointments",
+const page = {
+  title: "Contact & Appointments in T. Nagar, Chennai",
+  name: "Contact",
   description:
-    "Book a private consultation with Dudduel Co., T. Nagar, Chennai. Call or WhatsApp +91 81900 03336. Open daily, 10:00 AM to 9:30 PM.",
+    "Book a private consultation with Dudduel Co., T. Nagar, Chennai. Call or WhatsApp +91 81900 03336. Open daily, 11:00 AM to 9:00 PM.",
   path: "/contact",
-});
+  keywords: [
+    "book a tailoring appointment Chennai",
+    "tailor near GRT Grand T. Nagar",
+    "Dudduel Co. phone number",
+    "Dudduel Co. address",
+  ],
+};
+
+export const metadata = pageMeta(page);
 
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={pageSchema({ ...page, type: "ContactPage" })} />
       {/* ---------------------------------------------------------- Hero */}
       <section className="pt-32 lg:pt-44">
         <div className="wrap">

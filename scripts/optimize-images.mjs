@@ -21,13 +21,39 @@ const SRC = path.join(root, "images");
 const OUT = path.join(root, "public", "images");
 const MANIFEST = path.join(root, "src", "lib", "images.generated.ts");
 
-/** key: [source file, output name, optional crop { left, top, width, height }] */
+/**
+ * key: [source file, output name, optional crop { left, top, width, height }]
+ * A crop is measured on the upright photograph, either in pixels or, when
+ * every value is 1 or less, as fractions of its width and height.
+ */
 const SOURCES = {
   // Suiting
   suitNoir01: ["IMG_9279.JPG", "black-suit-tie"],
   suitNoir02: ["IMG_9278.JPG", "black-suit-portrait"],
   suitNoir03: ["IMG_9287.JPG", "black-suit-full-length"],
   suitNoir04: ["IMG_9288.JPG", "black-suit-close"],
+
+  // Campaign
+  suitCheck01: ["checked-suit-with-horse.jpg", "checked-suit-with-horse"],
+  suitIvoryDb02: ["Dudduel-148.jpg", "ivory-double-breasted-briefcase"],
+  suitsSteps: ["Dudduel_-63.jpg", "suits-on-the-steps"],
+  suitBrownDb: ["Dudduel-102.jpg", "brown-double-breasted-walking"],
+  suitSofa: ["1.png", "taupe-suit-on-sofa"],
+  suitTanStripe01: ["5B5A1992.JPG", "tan-pinstripe-suit-steps"],
+  suitGreyMaroon: ["5B5A2417.JPG", "grey-suit-maroon-tie"],
+  suitBlueCheck: ["Doduel_Campaign-29.jpg", "blue-check-three-piece"],
+  suitGreyDoor: ["Doduel_Campaign-14.jpg", "pale-grey-suit-doorway"],
+  // Cropped below the size tag pinned to the tailor's form.
+  tuxedoBeaded: ["DSC00982.JPG", "black-tuxedo-beaded-lapel", { left: 0, top: 0.098, width: 1, height: 0.902 }],
+  blazerTan: ["Dudduel-149.jpg", "tan-blazer-briefcase"],
+  // Cropped to leave out the studio light at the left edge.
+  suitNavyStripe: ["5B5A2814.JPG", "navy-pinstripe-double-breasted", { left: 0.19, top: 0.08, width: 0.81, height: 0.92 }],
+  suitsStudio: ["5B5A2715.JPG", "three-suits-studio", { left: 0.085, top: 0.03, width: 0.915, height: 0.97 }],
+  checkDetail: ["5B5A1824.JPG", "check-suiting-buttons"],
+  blueDbDetail: ["Doduel_Campaign-42.jpg", "blue-double-breasted-tie"],
+  brownStripeDetail: ["Dudduel-106.jpg", "brown-stripe-double-breasted"],
+  coutureGroup: ["007-AA.jpg", "indian-couture-group"],
+
   noirShirt: ["IMG_9280.JPG", "black-shirt-trousers"],
   blazerRouge01: ["IMG_9281.JPG", "red-blazer-standing"],
   blazerRouge02: ["IMG_9282.JPG", "red-blazer-seated"],
@@ -137,7 +163,20 @@ await mkdir(OUT, { recursive: true });
 const entries = [];
 for (const [key, [file, name, crop]] of Object.entries(SOURCES)) {
   let pipeline = sharp(path.join(SRC, file)).rotate();
-  if (crop) pipeline = pipeline.extract(crop);
+  if (crop) {
+    // Turn the photograph upright first, so the crop means what it says.
+    const { data, info: upright } = await pipeline.raw().toBuffer({ resolveWithObject: true });
+    const fractional = Object.values(crop).every((value) => value <= 1);
+    const region = fractional
+      ? {
+          left: Math.round(crop.left * upright.width),
+          top: Math.round(crop.top * upright.height),
+          width: Math.round(crop.width * upright.width),
+          height: Math.round(crop.height * upright.height),
+        }
+      : crop;
+    pipeline = sharp(data, { raw: upright }).extract(region);
+  }
   pipeline = pipeline
     .resize({ width: 2000, height: 3000, fit: "inside", withoutEnlargement: true })
     .toColourspace("srgb");

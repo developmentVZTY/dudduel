@@ -7,6 +7,8 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { PageShell } from "@/components/layout/PageShell";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { siteSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
 const cormorant = Cormorant_Garamond({
@@ -23,22 +25,60 @@ const manrope = Manrope({
   display: "swap",
 });
 
+const defaultTitle = "Dudduel Co. | Bespoke Suits and Indian Couture in Chennai";
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Dudduel Co. | Bespoke Suits and Indian Couture in Chennai",
+    default: defaultTitle,
     template: "%s | Dudduel Co.",
   },
   description: site.description,
+  keywords: [...site.keywords],
   applicationName: site.name,
-  authors: [{ name: site.name }],
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  publisher: site.name,
+  category: "fashion",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
     type: "website",
     locale: "en_IN",
     siteName: site.name,
+    title: defaultTitle,
+    description: site.description,
     images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Dudduel Co. bespoke tailoring, Chennai" }],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: {
+    card: "summary_large_image",
+    title: defaultTitle,
+    description: site.description,
+    images: ["/og.jpg"],
+  },
+  // Ownership codes for Google Search Console and Bing Webmaster Tools, set in the environment.
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
+      : undefined,
+  },
+  // Where the atelier is, for local search.
+  other: {
+    "geo.region": "IN-TN",
+    "geo.placename": site.address.city,
+    "geo.position": `${site.geo.latitude};${site.geo.longitude}`,
+    ICBM: `${site.geo.latitude}, ${site.geo.longitude}`,
+  },
   formatDetection: { telephone: false },
 };
 
@@ -54,39 +94,6 @@ export const viewport: Viewport = {
  * animation code has not arrived after six seconds.
  */
 const motionGate = `(function(){try{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement;d.setAttribute('data-anim','');setTimeout(function(){if(!window.__ddReady)d.removeAttribute('data-anim')},6000)}catch(e){}})();`;
-
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "ClothingStore",
-  "@id": `${site.url}/#atelier`,
-  name: site.name,
-  description: site.description,
-  url: site.url,
-  image: `${site.url}/og.jpg`,
-  logo: `${site.url}/brand/Logo.png`,
-  telephone: site.phone,
-  email: site.email,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: `${site.address.street}, ${site.address.landmark}`,
-    addressLocality: site.address.city,
-    addressRegion: "TN",
-    postalCode: site.address.postalCode,
-    addressCountry: "IN",
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: site.geo.latitude,
-    longitude: site.geo.longitude,
-  },
-  openingHoursSpecification: {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-    opens: site.hours.opens,
-    closes: site.hours.closes,
-  },
-  sameAs: [site.instagram, site.facebook],
-};
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -104,10 +111,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <PageShell>{children}</PageShell>
         </main>
         <Footer />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-        />
+        <JsonLd data={siteSchema} />
       </body>
     </html>
   );

@@ -1,16 +1,28 @@
 import { ConsultationBand } from "@/components/ui/ConsultationBand";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { Lines } from "@/components/ui/Lines";
 import { Photo } from "@/components/ui/Photo";
 import { images, type ImageKey } from "@/lib/images.generated";
 import { pageMeta } from "@/lib/meta";
+import { pageSchema } from "@/lib/schema";
 
-export const metadata = pageMeta({
-  title: "Fabrics & Craftsmanship",
+const page = {
+  title: "Fabrics & Craftsmanship: Cloth and Handwork",
+  name: "Fabrics & Craftsmanship",
   description:
     "Italian wools, Indian silks and rare cottons from heritage mills. Over a thousand cloths and hand-finished details at Dudduel Co., Chennai.",
   path: "/fabrics-craftsmanship",
-  image: images.champagneDetail01,
-});
+  preview: "fabrics-craftsmanship",
+  keywords: [
+    "suit fabrics Chennai",
+    "Italian wool suiting",
+    "jacquard",
+    "brocade",
+    "hand-finished tailoring",
+  ],
+};
+
+export const metadata = pageMeta(page);
 
 /** Five lengths of cloth, hung at different drops. */
 const lengths: Array<{ image: ImageKey; alt: string; drop: string; position?: string; hide?: boolean }> = [
@@ -44,6 +56,28 @@ const lengths: Array<{ image: ImageKey; alt: string; drop: string; position?: st
     drop: "h-[62%]",
     position: "60% 70%",
     hide: true,
+  },
+];
+
+/** Three close views of finishing, shown as a matched row. */
+const finishing: Array<{ image: ImageKey; alt: string; caption: string; position?: string }> = [
+  {
+    image: "blueDbDetail",
+    alt: "The lapels of a blue double-breasted jacket with a spotted tie and a folded pocket square",
+    caption: "Blue double-breasted, spotted tie",
+    position: "50% 100%",
+  },
+  {
+    image: "stageDetail",
+    alt: "Gilt buttons, a patterned silk tie and a pocket square on a navy double-breasted jacket",
+    caption: "Gilt buttons on a navy double-breasted jacket",
+    position: "50% 30%",
+  },
+  {
+    image: "brownStripeDetail",
+    alt: "The front of a brown striped double-breasted jacket, one hand at the hem",
+    caption: "Brown stripe, double-breasted",
+    position: "50% 60%",
   },
 ];
 
@@ -87,6 +121,7 @@ const care = [
 export default function FabricsPage() {
   return (
     <>
+      <JsonLd data={pageSchema({ ...page, type: "WebPage" })} />
       {/* ---------------------------------------------------------- Hero */}
       <section className="relative isolate flex h-svh min-h-[40rem] items-end overflow-hidden bg-espresso text-ivory">
         <div className="absolute inset-0 -z-10 grid grid-cols-3 gap-2 px-2 lg:grid-cols-5 lg:gap-3 lg:px-3">
@@ -145,13 +180,14 @@ export default function FabricsPage() {
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-32">
               <Photo
-                name="champagneDetail03"
-                alt="The torso of a champagne brocade sherwani with a draped stole and coral necklace"
+                name="checkDetail"
+                alt="Close view of a checked jacket and matching waistcoat with engraved metal buttons"
                 sizes="(min-width: 1024px) 30vw, 100vw"
                 className="aspect-[4/5]"
+                position="47% 50%"
                 unveil
               />
-              <p className="t-note mt-4 text-walnut">Jacquard, cut for a sherwani</p>
+              <p className="t-note mt-4 text-walnut">Checked suiting, cut for a three-piece</p>
             </div>
           </div>
 
@@ -174,51 +210,31 @@ export default function FabricsPage() {
 
       {/* ----------------------------------------- Buttons and finishing */}
       <section className="sec bg-espresso text-ivory">
-        <div className="wrap grid gap-y-14 lg:grid-cols-12 lg:gap-x-10">
-          <div className="lg:sticky lg:top-32 lg:col-span-5 lg:self-start">
-            <Lines as="h2" className="t-h2" lines={["The details", "that define"]} />
-            <p className="mt-8 max-w-sm text-ivory/75">
+        <div className="wrap">
+          <div className="grid gap-y-6 lg:grid-cols-12 lg:items-end lg:gap-x-10">
+            <Lines as="h2" className="t-h2 lg:col-span-6" lines={["The details", "that define"]} />
+            <p className="max-w-md text-ivory/75 lg:col-span-5 lg:col-start-8 lg:pb-2">
               Hand-stitched buttonholes. Hand-rolled lapels. Invisible finishing. Buttons, linings
               and monogramming are chosen by you; the hours of handwork are ours.
             </p>
-            <figure className="mt-14 w-4/5 lg:w-[72%]">
-              <Photo
-                name="roseDetail01"
-                alt="A rose embroidered sherwani worn with layered turquoise beads and a pocket square"
-                sizes="(min-width: 1024px) 28vw, 80vw"
-                className="aspect-[3/4]"
-                unveil
-              />
-              <figcaption className="t-note mt-3 text-champagne">Tonal embroidery on rose</figcaption>
-            </figure>
           </div>
 
-          <div className="lg:col-span-6 lg:col-start-7">
-            <figure>
-              <Photo
-                name="stageDetail"
-                alt="Gilt buttons, a patterned silk tie and a pocket square on a navy double-breasted jacket"
-                sizes="(min-width: 1024px) 46vw, 100vw"
-                className="aspect-[5/6]"
-                quality={85}
-                position="50% 30%"
-                unveil
-              />
-              <figcaption className="t-note mt-3 text-champagne">
-                Gilt buttons on a navy double-breasted jacket
-              </figcaption>
-            </figure>
-            <figure className="ml-auto mt-10 w-3/5">
-              <Photo
-                name="ivoryDetail01"
-                alt="Hands fastening an ivory jacquard jacket, a jewelled brooch on the lapel"
-                sizes="(min-width: 1024px) 28vw, 60vw"
-                className="aspect-square"
-                position="50% 60%"
-                unveil
-              />
-              <figcaption className="t-note mt-3 text-champagne">Ivory jacquard, fastened by hand</figcaption>
-            </figure>
+          <div className="mt-12 grid gap-x-5 gap-y-10 sm:grid-cols-3 lg:mt-16 lg:gap-x-6">
+            {finishing.map((detail, index) => (
+              <figure key={detail.image}>
+                <Photo
+                  name={detail.image}
+                  alt={detail.alt}
+                  sizes="(min-width: 640px) 31vw, 100vw"
+                  className="aspect-[4/5]"
+                  quality={85}
+                  position={detail.position}
+                  unveil
+                  delay={index * 0.1}
+                />
+                <figcaption className="t-note mt-3 text-champagne">{detail.caption}</figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>

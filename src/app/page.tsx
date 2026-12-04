@@ -5,7 +5,6 @@ import { Reviews } from "@/components/home/Reviews";
 import { ConsultationBand } from "@/components/ui/ConsultationBand";
 import { Lines } from "@/components/ui/Lines";
 import { Photo } from "@/components/ui/Photo";
-import { cn } from "@/lib/cn";
 import { bespokeSteps, craftPillars } from "@/lib/content";
 import type { ImageKey } from "@/lib/images.generated";
 import { pageMeta } from "@/lib/meta";
@@ -14,8 +13,9 @@ export const metadata: Metadata = {
   ...pageMeta({
     title: "Bespoke Suits and Indian Couture in Chennai",
     description:
-      "Dudduel Co. is a bespoke tailoring house for men in T. Nagar, Chennai. Bespoke suits, wedding suits, sherwanis and bandhgalas, cut by hand to your measurements.",
+      "Dudduel Co. is a bespoke tailoring house in T. Nagar, Chennai. Bespoke suits, wedding suits, sherwanis and bandhgalas, cut by hand to your measurements.",
     path: "/",
+    keywords: ["bespoke tailor Chennai", "custom tailoring T. Nagar", "luxury tailoring Chennai"],
   }),
   title: { absolute: "Dudduel Co. | Bespoke Suits and Indian Couture in Chennai" },
 };
@@ -31,7 +31,6 @@ const signature: Array<{
   position?: string;
   frame: string;
   sizes: string;
-  className: string;
 }> = [
   {
     title: "Classic Suiting",
@@ -39,12 +38,10 @@ const signature: Array<{
     text: "Impeccably tailored suits for the modern executive, each piece cut from the finest European wools.",
     cta: "Explore suits and blazers",
     href: "/collections/suits-blazers",
-    image: "suitsStreet01",
-    alt: "Seven men in tailored suits of cream, sage, navy and grey crossing a city street",
-    position: "50% 64%",
-    frame: "aspect-[5/6]",
-    sizes: "(min-width: 1024px) 46vw, 100vw",
-    className: "lg:col-span-6",
+    image: "suitsSteps",
+    alt: "Seven men in tailored suits of brown, tan, sage, ivory and navy gathered on the steps of a shuttered shopfront",
+    frame: "aspect-[11/10]",
+    sizes: "(min-width: 1024px) 30vw, 100vw",
   },
   {
     title: "Royal Heritage",
@@ -52,12 +49,10 @@ const signature: Array<{
     text: "Sherwanis and bandhgalas that honour tradition while commanding contemporary spaces.",
     cta: "Explore wedding and Indian couture",
     href: "/collections/wedding-indian-couture",
-    image: "champagne02",
-    alt: "A groom in a champagne brocade sherwani with a coral necklace and silk safa",
-    position: "50% 30%",
-    frame: "aspect-[3/4]",
-    sizes: "(min-width: 1024px) 31vw, 100vw",
-    className: "lg:col-span-4 lg:col-start-9 lg:mt-56",
+    image: "coutureGroup",
+    alt: "Seven men in sherwanis, bandhgalas and Indo-western ensembles standing on a chequered garden terrace",
+    frame: "aspect-[3/2]",
+    sizes: "(min-width: 1024px) 42vw, 100vw",
   },
   {
     title: "Essential Layers",
@@ -67,10 +62,9 @@ const signature: Array<{
     href: "/collections",
     image: "ivoryDetail03",
     alt: "A jewelled horse brooch pinned to the lapel of an ivory jacquard jacket",
-    position: "50% 62%",
-    frame: "aspect-[5/4]",
-    sizes: "(min-width: 1024px) 38vw, 100vw",
-    className: "lg:col-span-5 lg:col-start-4 lg:mt-24",
+    position: "50% 60%",
+    frame: "aspect-[5/4] lg:aspect-[8/10]",
+    sizes: "(min-width: 1024px) 23vw, 100vw",
   },
 ];
 
@@ -114,7 +108,7 @@ export default function HomePage() {
         <HeroSlides />
         <div className="wrap relative z-10 pb-9 lg:pb-12">
           <p className="t-note text-champagne" data-fade data-delay={0.85}>
-            Bespoke tailoring for men. T. Nagar, Chennai.
+            Bespoke tailoring. T. Nagar, Chennai.
           </p>
           <Lines as="h1" className="t-hero mt-3 lg:mt-4" lines={["Crafted", "for Power."]} delay={0.2} />
           <div
@@ -123,7 +117,7 @@ export default function HomePage() {
             data-delay={1}
           >
             <p className="t-lead max-w-[25ch] text-ivory/90">
-              Where precision tailoring meets the individuality of the modern gentleman.
+              Where precision tailoring meets the individuality of the person who wears it.
             </p>
             <div className="flex flex-wrap items-center gap-x-9 gap-y-5">
               <Link href="/collections" className="btn btn-ivory">
@@ -143,24 +137,24 @@ export default function HomePage() {
           <div className="relative pb-16 lg:col-span-6 lg:pb-24">
             <figure className="w-[80%]">
               <Photo
-                name="ivoryPortrait"
-                alt="A man in an ivory jacquard bandhgala with a jewelled brooch, seated and turned towards the camera"
+                name="suitIvoryDb02"
+                alt="A man in an ivory double-breasted suit and sunglasses carrying a leather briefcase, a yellow hotel behind him"
                 sizes="(min-width: 1024px) 38vw, 80vw"
                 className="aspect-[4/5]"
-                position="35% 30%"
+                position="50% 100%"
                 unveil
               />
               <figcaption className="t-note mt-4 max-w-[62%] text-walnut">
-                Ivory jacquard bandhgala, jewelled brooch
+                Ivory double-breasted suit
               </figcaption>
             </figure>
             <div className="absolute bottom-0 right-0 w-[44%] border-[0.6rem] border-ivory lg:border-[0.9rem]">
               <Photo
-                name="suitNoir02"
-                alt="A man in a black suit laughing, hand raised to his face, photographed in black and white"
+                name="ivoryGarden01"
+                alt="A man in an ivory suit standing on garden steps beside flowering frangipani"
                 sizes="(min-width: 1024px) 20vw, 44vw"
                 className="aspect-[3/4]"
-                position="50% 25%"
+                position="50% 100%"
                 unveil
                 delay={0.2}
               />
@@ -169,12 +163,12 @@ export default function HomePage() {
 
           <div className="lg:col-span-5 lg:col-start-8">
             <Lines as="h2" className="t-h2" lines={["The House", "of Dudduel"]} />
-            <p className="t-lead mt-7 italic text-walnut">Armour for men.</p>
+            <p className="t-lead mt-7 italic text-walnut">Armour, made to measure.</p>
             <div className="measure mt-8 space-y-5 text-charcoal/80">
               <p>
-                Dudduel Co. was born from a singular vision: to redefine menswear for the modern
-                gentleman who commands respect without demanding attention. We believe true luxury
-                lies not in ostentation, but in the perfect harmony of cut, cloth and character.
+                Dudduel Co. was born from a singular vision: to redefine tailoring for those who
+                command respect without demanding attention. We believe true luxury lies not in
+                ostentation, but in the perfect harmony of cut, cloth and character.
               </p>
               <p>
                 Our atelier bridges Eastern elegance with Western precision. Bespoke suits that
@@ -198,10 +192,10 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-14 grid gap-y-20 lg:mt-24 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-0">
+          <div className="mt-12 grid gap-y-16 lg:mt-16 lg:grid-cols-[11fr_15fr_8fr] lg:gap-x-6 xl:gap-x-8">
             {signature.map((item) => (
-              <article key={item.title} className={item.className}>
-                <Link href={item.href} className="zoom block">
+              <article key={item.title} className="flex">
+                <Link href={item.href} className="zoom flex w-full flex-col">
                   <Photo
                     name={item.image}
                     alt={item.alt}
@@ -210,12 +204,10 @@ export default function HomePage() {
                     position={item.position}
                     unveil
                   />
-                  <span className="mt-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                    <span className="t-h3 block">{item.title}</span>
-                    <span className="t-note block text-walnut">{item.line}</span>
-                  </span>
-                  <span className="mt-3 block max-w-md text-charcoal/75">{item.text}</span>
-                  <span className="link-line mt-6">{item.cta}</span>
+                  <span className="t-h3 mt-6 block">{item.title}</span>
+                  <span className="t-note mt-1 block text-walnut">{item.line}</span>
+                  <span className="mb-7 mt-3 block max-w-md text-charcoal/75">{item.text}</span>
+                  <span className="link-line mt-auto self-start">{item.cta}</span>
                 </Link>
               </article>
             ))}
@@ -378,45 +370,45 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-12 grid grid-cols-6 gap-3 sm:gap-4 lg:mt-20 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-0">
+          {/* Two portraits either side of the group photograph, every edge aligned. */}
+          <div className="mt-10 grid grid-cols-6 gap-3 sm:gap-4 lg:mt-14 lg:grid-cols-[1fr_3fr_1fr] lg:gap-5">
             <Photo
-              name="emerald02"
-              alt="A man in an emerald printed long jacket walking past a carved stone doorway"
-              sizes="(min-width: 1024px) 23vw, 50vw"
-              className={cn("col-span-3 aspect-[3/4] lg:col-span-3 lg:mt-28")}
-              position="50% 30%"
+              name="suitBrownDb"
+              alt="A man in a brown double-breasted suit and sunglasses walking along a city street"
+              sizes="(min-width: 1024px) 18vw, 34vw"
+              className="col-span-2 aspect-[2/3] lg:col-span-1 lg:col-start-1 lg:row-start-1 lg:aspect-[3/4]"
+              position="50% 10%"
               unveil
             />
             <Photo
-              name="blazerRouge02"
-              alt="A man in a red blazer and burgundy shirt seated in a vintage convertible"
-              sizes="(min-width: 1024px) 40vw, 50vw"
-              className="col-span-3 aspect-[3/4] lg:col-span-5 lg:aspect-[4/5]"
-              position="50% 40%"
+              name="suitsSteps"
+              alt="Seven men in tailored suits gathered on the steps of a shuttered shopfront"
+              sizes="(min-width: 1024px) 55vw, 66vw"
+              className="col-span-4 aspect-[4/3] lg:col-span-1 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:aspect-auto lg:h-full"
+              position="50% 100%"
+              unveil
+            />
+            <Photo
+              name="emerald02"
+              alt="A man in an emerald printed long jacket walking past a carved stone doorway"
+              sizes="(min-width: 1024px) 18vw, 50vw"
+              className="col-span-3 aspect-[3/4] lg:col-span-1 lg:col-start-3 lg:row-start-1"
+              position="50% 30%"
               unveil
             />
             <Photo
               name="rose01"
               alt="A groom in a rose embroidered sherwani with a turquoise necklace on a marble balcony"
-              sizes="(min-width: 1024px) 23vw, 34vw"
-              className="col-span-2 aspect-[2/3] lg:col-span-3 lg:col-start-10 lg:mt-56"
+              sizes="(min-width: 1024px) 18vw, 50vw"
+              className="col-span-3 aspect-[3/4] lg:col-span-1 lg:col-start-1 lg:row-start-2"
               position="60% 40%"
               unveil
             />
             <Photo
-              name="navyPortrait"
-              alt="A man in a navy bandhgala with an embroidered collar, looking away from the camera"
-              sizes="(min-width: 1024px) 31vw, 66vw"
-              className="col-span-4 aspect-[4/3] lg:col-span-4 lg:col-start-2 lg:-mt-12 lg:aspect-square"
-              position="50% 25%"
-              unveil
-            />
-            <Photo
-              name="suitsStreet02"
-              alt="A group of men in tailored suits walking across a street, palms behind them"
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              className="col-span-6 aspect-[3/2] lg:col-span-5 lg:col-start-7 lg:mt-16"
-              position="50% 70%"
+              name="champagne03"
+              alt="A groom in a champagne sherwani on a curving marble staircase, seen past a wrought-iron rail"
+              sizes="(min-width: 1024px) 18vw, 100vw"
+              className="col-span-6 aspect-[4/5] lg:col-span-1 lg:col-start-3 lg:row-start-2 lg:aspect-[3/4]"
               unveil
             />
           </div>

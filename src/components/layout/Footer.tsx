@@ -19,8 +19,7 @@ export function Footer() {
               className="h-36 w-auto lg:h-40"
             />
             <p className="t-lead mt-8 max-w-[26ch] text-ivory/85">
-              Crafting distinction for the modern gentleman. Where timeless elegance meets
-              contemporary power.
+              Crafting distinction. Where timeless elegance meets contemporary power.
             </p>
           </div>
 

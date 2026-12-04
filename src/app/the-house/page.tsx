@@ -1,25 +1,30 @@
 import Image from "next/image";
 import { ConsultationBand } from "@/components/ui/ConsultationBand";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { Lines } from "@/components/ui/Lines";
 import { Photo } from "@/components/ui/Photo";
 import { brand } from "@/lib/brand.generated";
 import { bespokeIncludes, craftPillars } from "@/lib/content";
-import { images } from "@/lib/images.generated";
 import { pageMeta } from "@/lib/meta";
+import { pageSchema } from "@/lib/schema";
 
-export const metadata = pageMeta({
-  title: "The House",
+const page = {
+  title: "The House: Our Story and Philosophy",
+  name: "The House",
   description:
-    "The philosophy of Dudduel Co.: menswear for the gentleman who commands respect without demanding attention. Eastern elegance, Western precision.",
+    "The philosophy of Dudduel Co.: tailoring for those who command respect without demanding attention. Eastern elegance, Western precision.",
   path: "/the-house",
-  image: images.emeraldCol01,
-});
+  preview: "the-house",
+  keywords: ["about Dudduel Co.", "tailoring atelier T. Nagar", "Sruthi Selvaraj"],
+};
+
+export const metadata = pageMeta(page);
 
 const chapters = [
   {
     numeral: "I",
     title: "A singular vision",
-    text: "The House began with one idea: to redefine menswear for the modern gentleman who commands respect without demanding attention. Not louder clothing. Better clothing.",
+    text: "The House began with one idea: to redefine tailoring for those who command respect without demanding attention. Not louder clothing. Better clothing.",
   },
   {
     numeral: "II",
@@ -29,13 +34,14 @@ const chapters = [
   {
     numeral: "III",
     title: "One wardrobe, two traditions",
-    text: "Suits, tuxedos and blazers are cut alongside sherwanis, bandhgalas and Indo-western pieces, so a man can dress for the boardroom and for his wedding under one roof.",
+    text: "Suits, tuxedos and blazers are cut alongside sherwanis, bandhgalas and Indo-western pieces, so you can dress for the boardroom and for your wedding under one roof.",
   },
 ];
 
 export default function TheHousePage() {
   return (
     <>
+      <JsonLd data={pageSchema({ ...page, type: "AboutPage" })} />
       {/* ---------------------------------------------------------- Hero */}
       <section className="pb-[clamp(4rem,8vw,8rem)] pt-32 lg:pt-44">
         <div className="wrap grid gap-y-12 lg:grid-cols-12 lg:gap-x-10">
@@ -50,8 +56,8 @@ export default function TheHousePage() {
               delay={0.15}
             />
             <p className="t-lead mt-10 max-w-[31ch] lg:mt-14" data-fade data-delay={0.9}>
-              Dudduel Co. was born from a singular vision: to redefine menswear for the modern
-              gentleman who commands respect without demanding attention.
+              Dudduel Co. was born from a singular vision: to redefine tailoring for those who
+              command respect without demanding attention.
             </p>
           </div>
           <figure className="lg:col-span-4 lg:pt-6">
@@ -87,8 +93,8 @@ export default function TheHousePage() {
               language of quiet confidence.
             </p>
             <p>
-              We make clothing that reflects one man at a time: his proportions, his occasion and
-              the way he carries himself.
+              We make clothing that reflects one person at a time: your proportions, your occasion
+              and the way you carry yourself.
             </p>
           </div>
         </div>
@@ -167,19 +173,18 @@ export default function TheHousePage() {
       <section className="bg-espresso text-ivory">
         <div className="grid grid-cols-2">
           <Photo
-            name="suitNoir04"
-            alt="A man in a black suit and aviator sunglasses adjusting his cuff, in black and white"
+            name="suitSofa"
+            alt="A man in a taupe jacket and waistcoat with white trousers reclining across a cream modular sofa"
             sizes="50vw"
             className="aspect-[4/5]"
-            position="40% 30%"
             unveil
           />
           <Photo
-            name="champagne05"
-            alt="A groom in a champagne sherwani and silk safa, one hand at his stole, a chandelier behind him"
+            name="suitTanStripe01"
+            alt="A man in a tan pinstripe suit leaning against a stone ledge beside a flight of steps, seen in profile"
             sizes="50vw"
             className="aspect-[4/5]"
-            position="50% 20%"
+            position="50% 100%"
             unveil
             delay={0.12}
           />
@@ -257,7 +262,7 @@ export default function TheHousePage() {
       <ConsultationBand
         image="pearl02"
         alt="A groom in a white embroidered sherwani with an emerald necklace and ivory safa"
-        position="50% 30%"
+        position="50% 100%"
         lines={["Visit the House."]}
         text="Meet the tailors, handle the cloth and begin a garment that is yours alone."
       />

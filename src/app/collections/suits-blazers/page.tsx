@@ -1,28 +1,40 @@
 import Link from "next/link";
 import { CutsGallery, type Cut } from "@/components/suits/CutsGallery";
 import { ConsultationBand } from "@/components/ui/ConsultationBand";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { Lines } from "@/components/ui/Lines";
 import { Photo } from "@/components/ui/Photo";
 import { bespokeIncludes } from "@/lib/content";
-import { images } from "@/lib/images.generated";
 import { pageMeta } from "@/lib/meta";
+import { pageSchema } from "@/lib/schema";
 
-export const metadata = pageMeta({
-  title: "Suits & Blazers",
+const page = {
+  title: "Bespoke Suits & Blazers in Chennai",
+  name: "Suits & Blazers",
   description:
     "Bespoke suits and blazers by Dudduel Co., Chennai: single-breasted, double-breasted and three-piece suits, tuxedos and blazers, drafted by hand.",
   path: "/collections/suits-blazers",
-  image: images.suitNoir02,
-});
+  preview: "suits-blazers",
+  keywords: [
+    "single-breasted suit",
+    "double-breasted suit",
+    "three-piece suit",
+    "business suits Chennai",
+    "tuxedo Chennai",
+    "formal blazers",
+  ],
+};
+
+export const metadata = pageMeta(page);
 
 const cuts: Cut[] = [
   {
     id: "single-breasted",
     title: "Single-breasted",
     text: "The cleanest line in tailoring. One row of buttons, a long lapel, nothing to distract from the cut.",
-    image: "suitNoir01",
-    alt: "A man in a black single-breasted suit knotting his tie, in black and white",
-    position: "50% 20%",
+    image: "suitGreyMaroon",
+    alt: "A man in a light grey single-breasted suit with a maroon tie and glasses, one hand in his pocket",
+    position: "50% 40%",
   },
   {
     id: "double-breasted",
@@ -36,33 +48,33 @@ const cuts: Cut[] = [
     id: "three-piece",
     title: "Three-piece",
     text: "Jacket, trousers and waistcoat for formal occasions. Composed with the jacket on, complete with it off.",
-    image: "suitsStreet02",
-    alt: "Men in tailored suits walking across a street together",
-    position: "30% 70%",
+    image: "suitBlueCheck",
+    alt: "A man in a blue checked three-piece suit and red tie seated on a bench, another in a beige suit standing behind him",
+    position: "50% 65%",
   },
   {
     id: "business-suits",
     title: "Business suits",
     text: "The classic two-piece for business or events, cut to carry a long day without losing its shape.",
-    image: "suitsStreet01",
-    alt: "A group of men in cream, sage, navy and charcoal business suits",
-    position: "62% 66%",
+    image: "suitGreyDoor",
+    alt: "A man in a pale grey suit and sunglasses standing at a polished wooden door",
+    position: "50% 0%",
   },
   {
     id: "tuxedos",
     title: "Tuxedos",
-    text: "Elegant black-tie attire for galas and weddings. The most formal jacket a man can own.",
-    image: "suitNoir03",
-    alt: "A man in an all-black suit and sunglasses standing in a dark studio",
-    position: "50% 30%",
+    text: "Elegant black-tie attire for galas and weddings. The most formal jacket you can own.",
+    image: "tuxedoBeaded",
+    alt: "A black tuxedo with a beaded shawl lapel and matching bow tie, shown on a tailor's form",
+    position: "50% 0%",
   },
   {
     id: "formal-blazers",
     title: "Formal blazers",
-    text: "A dark, structured jacket for the evenings that sit just short of black tie.",
-    image: "suitNoir04",
-    alt: "A man in a black jacket and aviator sunglasses adjusting his cuff, in black and white",
-    position: "40% 30%",
+    text: "A structured jacket worn with a tie, for the occasions that sit just short of a full suit.",
+    image: "blazerTan",
+    alt: "A man in a tan blazer, brown tie and cream trousers carrying a leather briefcase on a city street",
+    position: "50% 100%",
   },
 ];
 
@@ -76,6 +88,14 @@ const foundations = [
 export default function SuitsBlazersPage() {
   return (
     <>
+      <JsonLd
+        data={pageSchema({
+          ...page,
+          type: "CollectionPage",
+          parents: [{ name: "Collections", path: "/collections" }],
+          items: cuts.map((cut) => ({ name: cut.title, description: cut.text, path: `${page.path}#${cut.id}` })),
+        })}
+      />
       {/* ---------------------------------------------------------- Hero */}
       <section className="grid bg-espresso text-ivory lg:min-h-svh lg:grid-cols-12">
         <div className="relative h-[68svh] lg:col-span-5 lg:h-auto">
@@ -138,11 +158,10 @@ export default function SuitsBlazersPage() {
 
           <div className="lg:col-span-5 lg:col-start-8">
             <Photo
-              name="blazerRouge02"
-              alt="A man in a red blazer and burgundy shirt seated in the back of a vintage convertible"
+              name="suitNavyStripe"
+              alt="A man in a navy pinstripe double-breasted suit standing against a red panelled wall"
               sizes="(min-width: 1024px) 38vw, 100vw"
-              className="aspect-[4/5]"
-              position="50% 40%"
+              className="aspect-[3/5]"
               unveil
             />
             <dl className="mt-10">
@@ -229,9 +248,10 @@ export default function SuitsBlazersPage() {
       </section>
 
       <ConsultationBand
-        image="stage01"
-        alt="A performer on stage in a navy double-breasted suit, singing beneath a lighting rig"
-        position="50% 62%"
+        image="suitsStudio"
+        alt="Three men in dark green, grey and navy pinstripe suits in a studio with a red panelled wall and a pale green sofa"
+        position="22% 50%"
+        wide
         tone="espresso"
         lines={["Begin with", "a conversation."]}
         reverse
