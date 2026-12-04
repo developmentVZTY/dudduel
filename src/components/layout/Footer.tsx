@@ -151,6 +151,19 @@ export function Footer() {
             </li>
           </ul>
         </div>
+
+        {/* Credit */}
+        <p className="border-t border-ivory/12 py-6 text-center text-[0.8125rem] text-ivory/55">
+          Designed, developed &amp; managed by{" "}
+          <a
+            href="https://go.velozityglobal.com/dudduelco"
+            target="_blank"
+            rel="noopener"
+            className="link-text whitespace-nowrap text-ivory/80 transition-colors hover:text-ivory"
+          >
+            Velozity Global Solutions
+          </a>
+        </p>
       </div>
     </footer>
   );
